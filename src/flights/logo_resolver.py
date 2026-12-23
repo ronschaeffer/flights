@@ -543,6 +543,25 @@ LOGO_CACHE_DIR = os.environ.get(
 )
 
 
+def read_secret(name: str) -> str | None:
+    """Return the secret *name* from ``<name>_FILE`` if set, else from ``<name>``.
+
+    The file is read on every call, so a replaced key is picked up without a
+    restart. A missing, unreadable or empty file falls back to the variable.
+    """
+    path = os.environ.get(f"{name}_FILE", "")
+    if path:
+        try:
+            with open(path, encoding="utf-8") as f:
+                value = f.read().strip()
+            if value:
+                return value
+            logger.warning("%s_FILE points to an empty file: %s", name, path)
+        except OSError as e:
+            logger.warning("Cannot read %s_FILE (%s): %s", name, path, e.strerror)
+    return os.environ.get(name) or None
+
+
 def generate_logo_on_demand(
     icao_code: str,
     airline_name: str | None = None,
@@ -557,7 +576,7 @@ def generate_logo_on_demand(
     Returns the absolute path to the cached PNG, or ``None`` on failure.
     """
     provider = os.environ.get("LOGO_AI_PROVIDER", "").lower()
-    api_key = os.environ.get("ANTHROPIC_API_KEY", "")
+    api_key = read_secret("ANTHROPIC_API_KEY") or ""
 
     if not provider or not api_key:
         logger.debug(

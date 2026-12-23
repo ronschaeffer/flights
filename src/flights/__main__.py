@@ -29,7 +29,7 @@ from flights.counts import (
 from flights.discovery import publish_discovery
 from flights.enricher import create_flights_rich
 from flights.hex_lookup import load_hex_db
-from flights.logo_resolver import update_logos
+from flights.logo_resolver import read_secret, update_logos
 from flights.mqtt_client import create_availability, create_publisher
 from flights.server import attach_health_router, get_base_url, start_server
 
@@ -710,14 +710,14 @@ def _get_logo_ai_config() -> tuple[str | None, str | None]:
     """
     provider = os.environ.get("LOGO_AI_PROVIDER", "").lower() or None
     if provider is None:
-        if os.environ.get("ANTHROPIC_API_KEY"):
+        if read_secret("ANTHROPIC_API_KEY"):
             provider = "claude"
-        elif os.environ.get("GEMINI_API_KEY"):
+        elif read_secret("GEMINI_API_KEY"):
             provider = "gemini"
     if provider == "claude":
-        key = os.environ.get("ANTHROPIC_API_KEY")
+        key = read_secret("ANTHROPIC_API_KEY")
     elif provider == "gemini":
-        key = os.environ.get("GEMINI_API_KEY")
+        key = read_secret("GEMINI_API_KEY")
     else:
         key = None
     return provider, key

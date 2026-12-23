@@ -2,6 +2,14 @@
 
 All notable changes to this project will be documented in this file.
 
+## [0.6.2] - 2026-12-23
+
+### Added
+- `ANTHROPIC_API_KEY_FILE` and `GEMINI_API_KEY_FILE`: read the key from a file
+  instead of the environment. The file is re-read on each use, so replacing the
+  key needs no restart.
+- `scripts/refresh-anthropic-key.sh` fills that file from Vaultwarden.
+
 ## [0.6.0] - 2026-06-20
 
 ### Added

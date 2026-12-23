@@ -153,6 +153,7 @@ docker run -d \
 | `LOG_LEVEL` | No | `INFO` | `DEBUG`, `INFO`, `WARNING`, `ERROR` |
 | `LOGO_AI_PROVIDER` | No | `claude`\* | AI provider for logo generation: `claude` or `gemini`. \*Defaults to `claude` when `ANTHROPIC_API_KEY` is set, else `gemini` when `GEMINI_API_KEY` is set |
 | `ANTHROPIC_API_KEY` | No | — | API key for Claude logo generation |
+| `ANTHROPIC_API_KEY_FILE` | No | — | File holding that key; used instead of `ANTHROPIC_API_KEY` when set (`GEMINI_API_KEY_FILE` works the same way) |
 | `GEMINI_API_KEY` | No | — | API key for Gemini logo generation |
 | `LOGO_CACHE_DIR` | No | `cache/logos/` | Directory for AI-generated PNG logos (bind-mount in Docker to persist) |
 
